@@ -1,0 +1,47 @@
+name: ${project.name}
+version: ${project.version}
+main: com.example.flyplugin.FlyPlugin
+api-version: '1.20'
+description: ${project.description}
+author: example
+website: https://example.com
+folia-supported: false
+
+commands:
+  fly:
+    description: Toggle your own flight, or another player's flight.
+    usage: |
+      /fly - toggle your own flight
+      /fly on|off - turn your own flight on or off
+      /fly <player> [on|off] - manage another player's flight
+    aliases: [efly]
+    permission: fly.command
+    permission-message: '&cYou do not have permission to use /fly.'
+
+permissions:
+  fly.admin:
+    description: Blanket node - allows /fly reload and use on any player, bypassing every granular check.
+    default: op
+  fly.command:
+    description: Access to the base /fly command.
+    default: op
+    children:
+      fly.command.self: true
+      fly.command.toggle: true
+      fly.command.on: true
+      fly.command.off: true
+  fly.command.self:
+    description: Allows /fly on yourself.
+    default: op
+  fly.command.toggle:
+    description: Allows toggling your own flight (/fly with no arguments).
+    default: op
+  fly.command.on:
+    description: Allows explicitly enabling flight (/fly on, /fly <player> on).
+    default: op
+  fly.command.off:
+    description: Allows explicitly disabling flight (/fly off, /fly <player> off).
+    default: op
+  fly.command.others:
+    description: Allows managing another player's flight (/fly <player> [on|off]).
+    default: op

@@ -1,0 +1,47 @@
+# ============================================================
+#  FlyPlugin - configuration
+#  Colour codes use the '&' character, e.g. &a = green.
+#  Placeholders available per message are listed above it.
+# ============================================================
+
+settings:
+  # Save who currently has flight enabled to data.yml,
+  # so flight survives a server restart.
+  persist-flight: true
+
+  # Print debug information to the console.
+  debug: false
+
+messages:
+  # Placeholders: %player%
+  enabled: '&aFlight &2enabled&a for &f%player%&a.'
+  # Placeholders: %player%
+  disabled: '&cFlight &4disabled&c for &f%player%&c.'
+  # Placeholders: %player%
+  already-enabled: '&eFlight is already &aenabled&e for &f%player%&e.'
+  # Placeholders: %player%
+  already-disabled: '&eFlight is already &4disabled&e for &f%player%&e.'
+  # Placeholders: %player%
+  target-enabled: '&aYou enabled flight for &f%player%&a.'
+  # Placeholders: %player%
+  target-disabled: '&cYou disabled flight for &f%player%&c.'
+  # Placeholders: none
+  no-permission: '&cYou do not have permission to do that.'
+  # Placeholders: %player%
+  player-not-found: '&cPlayer &f%player%&c was never seen on this server.'
+  # Placeholders: none
+  players-only: '&cOnly a player can use this command without arguments.'
+  # Placeholders: none
+  reloaded: '&aFlyPlugin configuration reloaded.'
+
+  usage:
+    # Placeholders: none
+    header: '&6&lFly Command'
+    # Placeholders: none
+    line-self: '&7/fly &8- &ftoggle your own flight'
+    # Placeholders: none
+    line-set: '&7/fly <on|off> &8- &fturn your own flight on or off'
+    # Placeholders: none
+    line-others: '&7/fly <player> [on|off] &8- &fmanage another player''s flight'
+    # Placeholders: none
+    line-reload: '&7/fly reload &8- &freload the configuration'
